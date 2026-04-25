@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Data Source=/data/smt.db
+    volumes:
+      - smt-data:/data
+    restart: unless-stopped
+
+volumes:
+  smt-data:
